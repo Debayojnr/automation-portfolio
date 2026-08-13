@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS
+
+   The token NAMES are unchanged from the first build on purpose.
+   Pipeline, BuildNote and Screenshots all reference these, so
+   flipping the values here flips those three components to the
+   dark theme without touching a line inside them.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+	/* The page is black. The project bands are the only light
+	   surfaces, and they get their own tokens below. */
+	--color-paper: #000000;
+	--color-paper-deep: #0B0B0E;
+	--color-ink: #FFFFFF;
+	--color-ink-soft: #8A8A94;
+	--color-rule: #1B1B21;
+	--color-rule-lit: #2A2A33;
+
+	/* Band tokens: the light side of the site. */
+	--color-band: #F1F1EF;
+	--color-band-ink: #0B0B0C;
+	--color-band-soft: #3D3D45;
+
+	/* Cyan is the machine signal: pipeline wire, nodes, scenario
+	   links. Amber marks the honest constraints. Green means a
+	   system is live. Each colour has exactly one job. */
+	--color-wire: #38BDF8;
+	--color-flag: #FBBF24;
+	--color-ok: #4ADE80;
+	--color-violet: #A855F7;
+
+	--font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root {
+	color-scheme: dark;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+body {
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-display);
+	font-size: 1rem;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+	margin: 0;
+}
+
+/* Archivo is a variable width font. Setting the width axis does the
+   work that letter-spacing would otherwise fake badly at display size. */
+.display {
+	font-variation-settings: 'wdth' 104;
+	font-weight: 700;
+	letter-spacing: -0.035em;
+	line-height: 1.03;
+}
+
+.mono {
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+	outline: 2px solid var(--color-wire);
+	outline-offset: 3px;
+}
+
+.wrap {
+	width: 100%;
+	max-width: 72rem;
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+	position: relative;
+}
+
+@media (min-width: 768px) {
+	.wrap { padding-inline: 2rem; }
+}
