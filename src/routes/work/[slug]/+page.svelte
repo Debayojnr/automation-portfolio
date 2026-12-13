@@ -50,6 +50,22 @@
 		{/if}
 	</section>
 
+	<!-- Walkthrough video, only for projects that have one. Sits above
+	     the write-up so a visitor sees the system work before reading
+	     about it. preload="metadata" keeps the page light: the file is
+	     only fetched once someone presses play. -->
+	{#if p.video}
+		<section class="wrap video">
+			<video
+				src={p.video}
+				poster={p.screenshots?.[0]?.src ? `/screenshots/${p.screenshots[0].src}` : undefined}
+				controls
+				playsinline
+				preload="metadata"
+			></video>
+		</section>
+	{/if}
+
 	<div class="wrap body">
 		<!-- Problem and the manual workflow sit side by side because they
 		     are the same fact from two angles: the cost, then the shape of
@@ -182,6 +198,19 @@
 	.btn.primary:hover {
 		background: var(--color-wire);
 		color: var(--color-paper);
+	}
+
+	.video {
+		padding-top: clamp(2rem, 5vw, 3rem);
+	}
+	.video video {
+		display: block;
+		width: 100%;
+		max-width: 720px;
+		aspect-ratio: 1 / 1;
+		border: 1px solid var(--color-rule);
+		border-radius: 8px;
+		background: var(--color-paper-deep);
 	}
 
 	.body {

@@ -15,6 +15,78 @@
 
 export const projects = [
 	{
+		slug: 'driver-dispatch',
+		title: 'Driver Dispatch from the Job Sheet',
+		client: 'Marine logistics operations',
+		status: 'Working prototype, tested against six cases',
+		summary:
+			'A job marked ready in the sheet becomes a complete, checked dispatch email to the driver. Nobody retypes anything.',
+
+		problem:
+			'An operations coordinator dispatches drivers every day for crew changes, medical appointments and deliveries to vessels. The jobs live in a spreadsheet, but every instruction is copied into an email by hand, one field at a time. Every detail is critical and time sensitive, and vessel schedules change constantly. A missing flight number or a wrong pickup point puts a driver in the wrong place, and a launch boat booked for a set time does not wait.',
+		manualBefore: [
+			'Find the job row in the spreadsheet',
+			'Copy date, time, crew member, phone, flight, pickup and drop-off into a new email',
+			'Check nothing is missing for that type of job',
+			'Send it, then remember that it was sent',
+			'Repeat for every job, every day'
+		],
+
+		built:
+			'A dispatch workflow that sits on the job sheet the team already uses. Ops marks a job ready, and the system checks it, writes the driver instruction, sends it and logs it.',
+
+		pipeline: [
+			{
+				label: 'TRIGGER',
+				text: 'Ops sets the job status to Ready to Dispatch. That is the only manual step.'
+			},
+			{
+				label: 'VALIDATE',
+				text: 'Required fields are checked against the service type. A crew change needs the flight, pickup and drop-off. A medical appointment needs the clinic and the appointment details. A job missing anything moves to Needs Info and nothing is sent.'
+			},
+			{
+				label: 'GUARD',
+				text: 'The job is checked against the dispatch log. A job that has already gone out is blocked, so a second Ready never sends the driver a duplicate instruction.'
+			},
+			{
+				label: 'COMPOSE',
+				text: 'The job moves to Sending and one dispatch email is built straight from the row, with a fixed subject line: DISPATCH, service, job reference, date.'
+			},
+			{
+				label: 'SEND AND LOG',
+				text: 'The email goes to the driver, the job flips to Dispatched and the send is written to the dispatch log against the job. A send that fails is logged as Failed instead of disappearing.'
+			}
+		],
+
+		tools: ['Make.com', 'Google Sheets', 'Gmail'],
+
+		endToEnd: 'Job marked ready. The driver gets one complete instruction. The log shows it went.',
+
+		notes: [
+			{
+				kind: 'decision',
+				title: 'Built on stand-ins for the real stack',
+				text: 'The team runs on Excel and Outlook. The prototype runs on Google Sheets and Gmail so it could be built and tested without access to their Microsoft environment. The logic carries across as it is; only the connectors change.'
+			},
+			{
+				kind: 'constraint',
+				title: 'Changes after dispatch are stage two',
+				text: 'Edits after a job has gone out, revised instructions and cancellations are out of scope for this stage on purpose. Schedules change all the time, and a change has to go out as an update to the driver, not as a second dispatch.'
+			}
+		],
+
+		result:
+			'Passed all six test cases: complete dispatch, missing info held, duplicate blocked, failed send logged, two jobs at once, unknown service type held.',
+
+		// Walkthrough video, played at the top of the project page.
+		video: '/video/dispatch-walkthrough.mp4',
+
+		screenshots: [{ src: 'dispatch-flow.png', caption: 'Job sheet, field checks and the dispatch email' }],
+		scenarios: [],
+		links: { demo: '', live: '' }
+	},
+
+	{
 		slug: 'property-video-voiceover',
 		title: 'AI Property Video Voiceover',
 		client: 'One Height Plus Homes',
